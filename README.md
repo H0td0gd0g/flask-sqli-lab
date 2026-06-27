@@ -6,9 +6,9 @@ Practice common SQLi techniques in a safe, isolated environment.
 ## Features
 
 - Authentication Bypass
-- Union-based SQL Injection
-- Error-based SQL Injection
-- Writeup page with step-by-step explanations
+- Union-based SQL Injection (Coming Soon)
+- Error-based SQL Injection (Coming Soon)
+- Writeup page with step-by-step explanations (Coming Soon)
 
 ## Usage
 
@@ -37,76 +37,6 @@ docker compose down
 
 - Docker
 - Docker Compose
-
-## Project Structure
-
-```
-flask-mysql-SQLinjection-lab/
-├── docker-compose.yml
-├── web/
-│   ├── Dockerfile
-│   ├── requirements.txt
-│   ├── run.py
-│   ├── app/
-│   │   ├── __init__.py
-│   │   ├── config.py
-│   │   └── routes.py
-│   └── templates/
-│       ├── index.html
-│       ├── login.html
-│       ├── dashboard.html
-│       ├── search.html
-│       └── writeup.html
-└── db/
-    ├── Dockerfile
-    └── init.sql
-```
-
-## Challenges
-
-### Level 1: Authentication Bypass
-
-Bypass the login form using SQL Injection.
-
-```
-Target: /login
-Method: POST
-```
-
-### Level 2: Union-based SQLi
-
-Extract data from the database through the search page.
-
-```
-Target: /search
-Method: GET
-```
-
-### Level 3: Error-based SQLi
-
-Leak database information through error messages.
-
-```
-Target: /login or /search
-```
-
-## Example Payloads
-
-### Authentication Bypass
-```
-Username: ' OR '1'='1' -- 
-Password: (anything)
-```
-
-### Union-based (Search)
-```
-/search?q=' UNION SELECT username, password FROM users -- 
-```
-
-### Error-based
-```
-Username: ' AND extractvalue(1, concat(0x7e, (SELECT version()))) -- 
-```
 
 ## Tech Stack
 
