@@ -1,0 +1,20 @@
+services:
+  app:
+    build: 
+      context: ./web
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      - DATABASE_URL=mysql://sup3rstr0ngus3r!534:pwn3dpassword!249@db:3306/mydb
+    depends_on:
+      - db
+  db:
+    build: 
+      context: ./db
+      dockerfile: Dockerfile
+    environment:
+      MYSQL_ROOT_PASSWORD: sup3rstr0ngpassw0rds!123
+      MYSQL_USER: sup3rstr0ngus3r!534
+      MYSQL_PASSWORD: pwn3dpassword!249
+      MYSQL_DATABASE: flask_db
